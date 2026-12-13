@@ -1,0 +1,12 @@
+Boulder V2.4.0 Official Release
+
+▍Remote Multiplayer
+Added multiplayer room support.
+
+▍Mod Updates
+Improved vanilla multiplayer compatibility.
+
+▍Interface Updates
+Redesigned the mod catalog and compatibility ratings.
+
+Made by Cain

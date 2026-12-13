@@ -1,2 +1,27 @@
-# Boulder_Wiki
-a wiki for Boulder
+# Boulder Wiki / 巨石 Wiki
+
+基于旧版 Wiki 渐进式升级，继续使用原来的独立文章、目录、双语和管理工具。当前目录为 4 类 13 个模组（12 S、1 A），历史模组 7 项独立归档。礼盒模拟器弃用，仅保留文字记录，不再提供入口和程序。公告列表为空，双语加载功能保留。
+
+项目仓库： https://github.com/lei1737524550/Boulder
+
+## 部署
+
+建议在新的 Boulder 仓库根目录部署本 ZIP，而不是直接覆盖原来的旧仓库。将已有 `assets/items/`、`assets/wiki/`、`assets/movies/`（如有）等媒体目录合并进来。**不要用旧 assets/css 或 assets/js 覆盖本次更新后的文件。** 本包不重新分发字体及全量物品素材，唯一补充的图片为经 SHA-256 核验的 `assets/items/226.png`（来自你提供的启动器原始内嵌素材）。如目标目录中已有 226.png，请使用本包匹配新版风暴之球的版本。
+
+```sh
+python3 -m http.server 8080 --bind 0.0.0.0
+```
+
+访问 http://127.0.0.1:8080/ 。也可以部署 GitHub Pages，使用项目相对路径。
+
+如果必须覆盖旧仓库，先备份。需要手动移除旧 `terra_gift_simulator/`、`ANNOS/`、根 `announcements.txt`、`index (1).html`，以及 `announcements/` 下所有旧版本 txt 文件；本包的空 `announcements/index.json` 必须覆盖旧索引。解压覆盖不会自动删除旧文件。
+
+## 内容边界
+
+- 当前版以最新验收和启动器为准；旧算法细节沿用 V5.2.15 记录，修正已明确变更的成长与授权判定。历史代码的其他边界未重新在真机验证。
+- 远程联机教程描述新版多人星型房间；交互拓扑移植启动器渲染函数，本地模拟，不发起网络连接；模拟上限 32 并非真实房间容量。
+- `remote_multiplayer/legacy.html`、原始 98 项参数及旧规范为历史资料，不应当作新版多人协议文档。
+- 风雷天珠 A 评级按项目设定，房主专属权限设计尚待专项验收；原版队友端化身镐子尚未同步。
+- 不包含旧公告或礼盒模拟器程序。
+
+详见 MAINTENANCE.md。
