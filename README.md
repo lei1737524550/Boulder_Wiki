@@ -1,27 +1,49 @@
-# Boulder Wiki / 巨石 Wiki
+# Boulder Wiki · 巨石 Wiki
 
-基于旧版 Wiki 渐进式升级，继续使用原来的独立文章、目录、双语和管理工具。当前目录为 4 类 13 个模组（12 S、1 A），历史模组 7 项独立归档。礼盒模拟器弃用，仅保留文字记录，不再提供入口和程序。公告列表为空，双语加载功能保留。
+Boulder Launcher's documentation site, available in English and Simplified Chinese. It provides usage guides, technical documentation, historical references, and project announcements.
 
-项目仓库： https://github.com/lei1737524550/Boulder
+巨石启动器文档站，支持简体中文与英文，提供使用指南、技术文档、历史资料及项目公告。
 
-## 部署
+[Wiki · 文档站](https://lei1737524550.github.io/Boulder_Wiki/) · [Boulder · 巨石启动器](https://github.com/lei1737524550/Boulder) · [Download · 下载](https://github.com/lei1737524550/Boulder/releases/latest)
 
-建议在新的 Boulder 仓库根目录部署本 ZIP，而不是直接覆盖原来的旧仓库。将已有 `assets/items/`、`assets/wiki/`、`assets/movies/`（如有）等媒体目录合并进来。**不要用旧 assets/css 或 assets/js 覆盖本次更新后的文件。** 本包不重新分发字体及全量物品素材，唯一补充的图片为经 SHA-256 核验的 `assets/items/226.png`（来自你提供的启动器原始内嵌素材）。如目标目录中已有 226.png，请使用本包匹配新版风暴之球的版本。
+## Deployment · 部署
+
+A static website suitable for GitHub Pages. Serve the repository root, retaining the relative paths of its files and assets.
+
+本站采用静态网页架构，支持 GitHub Pages。部署时以仓库根目录为站点根目录，并保留文件与资源的相对路径。
+
+Local preview · 本地预览：
 
 ```sh
-python3 -m http.server 8080 --bind 0.0.0.0
+python3 -m http.server 8080
 ```
 
-访问 http://127.0.0.1:8080/ 。也可以部署 GitHub Pages，使用项目相对路径。
+Open · 访问：<http://127.0.0.1:8080/>
 
-如果必须覆盖旧仓库，先备份。需要手动移除旧 `terra_gift_simulator/`、`ANNOS/`、根 `announcements.txt`、`index (1).html`，以及 `announcements/` 下所有旧版本 txt 文件；本包的空 `announcements/index.json` 必须覆盖旧索引。解压覆盖不会自动删除旧文件。
+## Optional videos · 可选视频
 
-## 内容边界
+Place MP4 files in [`2_movies/`](2_movies/) using the [filename mapping](2_movies/VIDEO_NAMES.txt). A player appears only when the video can be loaded. No video is required for any page.
 
-- 当前版以最新验收和启动器为准；旧算法细节沿用 V5.2.15 记录，修正已明确变更的成长与授权判定。历史代码的其他边界未重新在真机验证。
-- 远程联机教程描述新版多人星型房间；交互拓扑移植启动器渲染函数，本地模拟，不发起网络连接；模拟上限 32 并非真实房间容量。
-- `remote_multiplayer/legacy.html`、原始 98 项参数及旧规范为历史资料，不应当作新版多人协议文档。
-- 风雷天珠 A 评级按项目设定，房主专属权限设计尚待专项验收；原版队友端化身镐子尚未同步。
-- 不包含旧公告或礼盒模拟器程序。
+将 MP4 文件按[文件名对照表](2_movies/VIDEO_NAMES.txt)放入 `2_movies/`，刷新页面即可。视频可正常加载时才显示播放器，无视频不影响页面。
 
-详见 MAINTENANCE.md。
+## Maintenance · 维护
+
+Documentation evolves with Boulder. Historical materials are retained for reference; features and behavior depend on the relevant version. Item images use numeric item IDs as filenames.
+
+文档随巨石启动器发展而调整，历史资料仅供参考，具体功能与实现以对应版本为准。物品图片统一以数字物品 ID 命名。
+
+## License · 许可协议
+
+Original code and documentation are licensed under the [MIT License](LICENSE), unless otherwise specified. Third-party assets remain subject to their respective licenses.
+
+除另有说明外，原创代码及文档采用 [MIT 许可协议](LICENSE)，第三方素材遵循各自的授权条款。
+
+## Disclaimer · 免责声明
+
+Boulder is an independent, unofficial project and is not affiliated with or endorsed by Re-Logic or 505 Games. Terraria and its original assets belong to their respective copyright holders.
+
+巨石是独立的非官方项目，与 Re-Logic 或 505 Games 无官方关联，亦未获得其官方背书。泰拉瑞亚及原始游戏素材归各自权利人所有。
+
+---
+
+Developed by [Cain](https://github.com/lei1737524550).

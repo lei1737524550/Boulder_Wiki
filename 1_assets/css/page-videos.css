@@ -1,0 +1,27 @@
+/* Absent or unreadable videos never reserve layout space. */
+.wiki-page-video[hidden] { display: none !important; }
+.wiki-page-video { margin: 24px 0; width: 100%; min-width: 0; }
+.wiki-page-video video { display: block; width: 100%; height: auto; max-height: 75vh; object-fit: contain; background: #000; border-radius: 14px; }
+
+/* Media-only module detail view. No reserved area or error text for missing files. */
+body.media-only-view > header { display: none !important; }
+body.media-only-view .export-tools, body.media-only-view .reader-toc { display: none !important; }
+body.media-only-view main { display: block; padding-bottom: 24px; }
+main > section.media-only-mod:not(#home) { max-width: 900px; }
+.media-back { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 50%; background: var(--surface-container); color: var(--on-surface); margin: 12px 0; }
+.media-back .icon { --glyph: var(--icon-arrow-back); width: 23px; height: 23px; }
+.wiki-module-image[hidden] { display: none !important; }
+.wiki-module-image { display: block; width: 100%; height: auto; object-fit: contain; border-radius: 14px; margin: 0 0 12px; }
+.media-only-mod > .wiki-page-video { margin: 0 0 12px; }
+
+/* Keep captions and their corresponding media together, without empty gaps. */
+.wiki-module-comparison[hidden] { display: none !important; }
+.wiki-module-comparison { margin: 0 0 16px; width: 100%; min-width: 0; }
+.wiki-module-caption { display: block; margin: 0 0 8px; font-size: 0.95rem; font-weight: 600; line-height: 1.4; color: var(--on-surface, currentColor); }
+.wiki-module-caption [lang="en"] { display: none; }
+html[lang="en"] .wiki-module-caption [lang="zh-CN"] { display: none; }
+html[lang="en"] .wiki-module-caption [lang="en"] { display: inline; }
+.wiki-module-comparison > .wiki-module-image { margin: 0; }
+
+/* GIF demonstration */
+.wiki-page-video .wiki-demo-gif { display: block; width: 100%; height: auto; max-height: 75vh; object-fit: contain; border-radius: 14px; }
